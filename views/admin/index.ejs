@@ -1,0 +1,19 @@
+<html>
+<head>
+    
+</head>
+<body>
+    <p>Welcome <%= username %> <a href='/'>Go home</a></p>
+    
+    <h1>Listing posts</h1>
+    <table border="0" cellspacing="5" cellpadding="5">
+        <tr><th>Title</th><th>Actions</th></tr>
+        <% posts.forEach(function(row) { %>
+            <tr><td><%= row.title %></td><td><a href=''>Edit</a> | <a href=''>Delete</a></tr>
+        <% }); %>
+    </table>
+    <h1>Options</h1>
+    <a href='/admin/new_post'>New post</a><br/>
+    <a href='/logout'>Log out</a>
+</body>
+</html>
