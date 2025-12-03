@@ -1,0 +1,12 @@
+<html>
+<head>
+</head>
+<body>
+    <p>Title: <%= title %></p>
+    <p>Text: <%= text %></p>
+    <% if (error) { %>
+        <p>Error: <%= error.message %></p>
+    <% } %>
+    <a href='/admin'>Go to admin</a>
+</body>
+</html>

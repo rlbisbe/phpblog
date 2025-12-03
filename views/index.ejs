@@ -1,0 +1,23 @@
+<html>
+<head>
+</head>
+<body>
+<h1><%= title %></h1>
+<h2><%= system %></h2>
+<% posts.forEach(function(row) { %>
+    <h1><%= row.title %></h1>
+    <p><%= row.text %></p>
+<% }); %>
+<h3>Meta</h3>
+<% if (!username) { %>
+    <form action="/login" method="post">
+        <label for="user">User:</label> <input type="text" name="user"></input><br/>
+        <label for="user">Password:</label> <input type="password" name="password"></input><br/>
+        <input type="submit"/>
+    </form>
+<% } else { %>
+    <p>Logged in as <%= username %>. <a href="/admin">Go to admin</a></p>
+<% } %>
+
+</body>
+</html>
