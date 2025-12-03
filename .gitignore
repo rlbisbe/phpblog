@@ -1,0 +1,17 @@
+# Composer
+/vendor/
+composer.lock
+
+# Environment configuration
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

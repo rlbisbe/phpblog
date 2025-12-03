@@ -1,10 +1,20 @@
 <?php
-	include_once "../backend.php";
 
-	$title = $_POST['title'];
-	$text = $_POST['text'];
+include_once "../backend.php";
 
-	echo $title;
-	echo $text;
-	add_new_post($title,$text);
+if (!isset($_COOKIE['username'])) {
+        echo "You shouldn't be here";
+        exit;
+}
+
+if (!isset($_POST['title']) || !isset($_POST['text'])) {
+        echo "Invalid request";
+        exit;
+}
+
+$title = $_POST['title'];
+$text = $_POST['text'];
+
+add_new_post($title, $text);
+
 ?>
