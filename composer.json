@@ -1,0 +1,16 @@
+{
+    "name": "rlbisbe/phpblog",
+    "description": "A modern PHP blog application",
+    "type": "project",
+    "require": {
+        "php": ">=8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "PhpBlog\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

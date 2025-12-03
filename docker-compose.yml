@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: phpblog-web
+    ports:
+      - "8080:80"
+    environment:
+      - DB_HOST=mysql
+      - DB_NAME=${DB_NAME:-blog}
+      - DB_USER=${DB_USER:-bloguser}
+      - DB_PASSWORD=${DB_PASSWORD:-blogpassword}
+      - AUTH_USERNAME=${AUTH_USERNAME:-roberto}
+      - AUTH_PASSWORD=${AUTH_PASSWORD:-3bc2e28ca8940090c3d80c851784a5d5}
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - mysql
+    networks:
+      - phpblog-network
+
+  mysql:
+    image: mysql:8.0
+    container_name: phpblog-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-rootpassword}
+      - MYSQL_DATABASE=${DB_NAME:-blog}
+      - MYSQL_USER=${DB_USER:-bloguser}
+      - MYSQL_PASSWORD=${DB_PASSWORD:-blogpassword}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "3306:3306"
+    networks:
+      - phpblog-network
+
+volumes:
+  mysql-data:
+
+networks:
+  phpblog-network:
+    driver: bridge
